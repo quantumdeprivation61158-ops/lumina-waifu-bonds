@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lumina Waifu Bonds ✦ a cozy companion story</title>
+<meta name="description" content="Summon, bond with, and grow closer to luminous anime companions. A cozy romantic browser experience.">
+<meta name="theme-color" content="#1a1430" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Lumina Waifu Bonds" />
+<meta property="og:description" content="A cozy romantic browser story — summon companions, build bonds, stay a while." />
+<meta property="og:url" content="https://quantumdeprivation61158-ops.github.io/lumina-waifu-bonds/" />
+<meta property="og:image" content="https://quantumdeprivation61158-ops.github.io/lumina-waifu-bonds/assets/img/shiori-portrait.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lumina Waifu Bonds" />
+<meta name="twitter:description" content="Cozy companion story in the browser. Free to play." />
+<meta name="twitter:image" content="https://quantumdeprivation61158-ops.github.io/lumina-waifu-bonds/assets/img/shiori-portrait.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ambient background -->
+<div class="sky" aria-hidden="true">
+  <div class="stars s1"></div>
+  <div class="stars s2"></div>
+  <div class="stars s3"></div>
+  <div class="aurora"></div>
+</div>
+
+<!-- ═══════════ ONBOARDING ═══════════ -->
+<div id="onboarding" class="overlay show" role="dialog" aria-modal="true">
+  <div class="onboard-card">
+    <video id="onboard-video" class="onboard-video" autoplay muted loop playsinline>
+      <source src="assets/video/date-trailer.mp4" type="video/mp4">
+    </video>
+    <div class="onboard-inner">
+      <div class="logo-mark">✦</div>
+      <h1 class="game-title">Lumina<span> Waifu Bonds</span></h1>
+      <p class="onboard-tag">Three companions are waiting where the lanterns are lit.<br>Stay a while. Be known.</p>
+      <label class="onboard-label" for="player-name">What should they call you?</label>
+      <input id="player-name" maxlength="16" placeholder="Your name" autocomplete="off">
+      <button id="btn-begin" class="btn btn-gold btn-big">Light the First Lantern ✦</button>
+      <p class="onboard-foot">A cozy romantic story · saves in your browser · be kind to them</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ HEADER ═══════════ -->
+<header id="topbar" class="hidden">
+  <div class="brand" id="btn-home-brand" title="Home">✦ <span>Lumina</span></div>
+  <nav>
+    <button class="nav-btn active" data-view="hub">Home</button>
+    <button class="nav-btn" data-view="roster">Roster</button>
+    <button class="nav-btn" data-view="memories">Memories</button>
+    <button class="nav-btn nav-summon" data-view="summon">Summon ✦</button>
+  </nav>
+  <div class="wallet">
+    <span class="chip chip-streak" id="chip-streak" title="Check-in streak">🔥 <b id="streak-num">0</b></span>
+    <span class="chip chip-petals" title="Star Petals — earned by spending time together">✿ <b id="petal-num">0</b></span>
+  </div>
+</header>
+
+<main id="app" class="hidden">
+
+  <!-- ═══════════ HUB ═══════════ -->
+  <section id="view-hub" class="view">
+    <div id="frost-letter" class="frost-letter hidden"></div>
+    <h2 class="view-title">Your Companions</h2>
+    <p class="view-sub" id="hub-greeting">The lanterns are lit for you.</p>
+    <div id="hub-cards" class="card-grid"></div>
+    <div class="hub-locked-row">
+      <div id="hub-locked-strip"></div>
+      <button class="btn btn-ghost" data-view="roster">View full roster →</button>
+    </div>
+  </section>
+
+  <!-- ═══════════ COMPANION ROOM ═══════════ -->
+  <section id="view-waifu" class="view hidden">
+    <button class="btn btn-ghost btn-back" id="btn-back-hub">← Home</button>
+    <div class="room">
+      <div class="room-portrait">
+        <div class="portrait-frame" id="portrait-frame">
+          <img id="w-portrait" alt="Companion portrait">
+          <div class="portrait-fallback" id="portrait-fallback">✦</div>
+          <div class="moment-badge hidden" id="moment-badge" title="She has something to tell you">💫</div>
+        </div>
+        <div class="room-id">
+          <h2 id="w-name">—</h2>
+          <p id="w-title" class="w-title">—</p>
+          <span id="w-archetype" class="chip chip-type">—</span>
+          <span id="w-rarity" class="chip chip-rarity">SR</span>
+        </div>
+        <div class="bond-block">
+          <div class="bond-row">
+            <span class="bond-lv" id="w-bondlv">Bond 1</span>
+            <span class="bond-name" id="w-bondname">New Bond</span>
+          </div>
+          <div class="bond-bar"><div class="bond-fill" id="w-bondfill"></div></div>
+          <div class="bond-next" id="w-bondnext"></div>
+        </div>
+      </div>
+
+      <div class="room-panel">
+        <div class="tabs" id="room-tabs">
+          <button class="tab active" data-tab="talk">Talk</button>
+          <button class="tab" data-tab="gift">Gift</button>
+          <button class="tab" data-tab="date">Date</button>
+          <button class="tab" data-tab="play">Play</button>
+          <button class="tab" data-tab="style">Style</button>
+        </div>
+
+        <div class="dialogue" id="dialogue-box">
+          <div class="dialogue-name" id="dlg-name">—</div>
+          <p class="dialogue-text" id="dlg-text">…</p>
+        </div>
+
+        <div class="tab-body" id="tab-talk">
+          <div class="action-row">
+            <button class="btn btn-rose" id="btn-talk">💬 Talk together</button>
+            <button class="btn btn-lav" id="btn-comfort">🫖 “How are you, really?”</button>
+          </div>
+          <p class="hint" id="talk-hint"></p>
+        </div>
+
+        <div class="tab-body hidden" id="tab-gift">
+          <div class="gift-grid" id="gift-grid"></div>
+          <p class="hint">Loved gifts spark the brightest reactions. The 🎁 Mystery Box is… a gamble of feelings.</p>
+        </div>
+
+        <div class="tab-body hidden" id="tab-date">
+          <div class="loc-grid" id="loc-grid"></div>
+          <p class="hint">Dates cost nothing but an evening. Choose well and it may become a Perfect Date.</p>
+        </div>
+
+        <div class="tab-body hidden" id="tab-play">
+          <div class="mg-grid" id="mg-grid"></div>
+          <p class="hint" id="mg-hint">Play together to earn Star Petals ✿ and affection.</p>
+        </div>
+
+        <div class="tab-body hidden" id="tab-style">
+          <div class="style-grid">
+            <div class="style-block">
+              <h4>Outfit</h4>
+              <div id="outfit-list" class="outfit-list"></div>
+            </div>
+            <div class="style-block">
+              <h4>She calls you…</h4>
+              <select id="sel-petname"></select>
+              <h4>Bond style</h4>
+              <select id="sel-bondstyle">
+                <option value="romantic">Romantic ♥</option>
+                <option value="gentle">Gentle & cozy</option>
+                <option value="playful">Playful & teasing</option>
+              </select>
+              <h4>Affection pacing</h4>
+              <select id="sel-pacing">
+                <option value="standard">Standard</option>
+                <option value="swift">Swift (+30%)</option>
+                <option value="heartfelt">Heartfelt (savor it, −30%)</option>
+              </select>
+            </div>
+            <div class="style-block">
+              <h4>Her mood with you</h4>
+              <label class="slider-label">Tender <input type="range" id="sl-tease" min="0" max="100" value="50"> Teasing</label>
+              <label class="slider-label">Calm <input type="range" id="sl-energy" min="0" max="100" value="50"> Lively</label>
+              <p class="hint">Sliders gently weight which sides of her you’ll see most.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ ROSTER ═══════════ -->
+  <section id="view-roster" class="view hidden">
+    <h2 class="view-title">Companion Roster</h2>
+    <p class="view-sub">Nine hearts. Some are still waiting to be found.</p>
+    <div id="roster-grid" class="card-grid roster"></div>
+  </section>
+
+  <!-- ═══════════ MEMORIES ═══════════ -->
+  <section id="view-memories" class="view hidden">
+    <h2 class="view-title">Memory Album</h2>
+    <p class="view-sub" id="memories-sub">Every milestone becomes a page here.</p>
+    <div id="memories-grid" class="mem-grid"></div>
+  </section>
+
+  <!-- ═══════════ SUMMON ═══════════ -->
+  <section id="view-summon" class="view hidden">
+    <div class="summon-stage">
+      <video id="summon-idle-video" class="summon-bg" autoplay muted loop playsinline>
+        <source src="assets/video/summon-reveal.mp4" type="video/mp4">
+      </video>
+      <div class="summon-inner">
+        <h2 class="view-title">The Starweaver’s Loom</h2>
+        <p class="view-sub">Spend Star Petals to call a new companion across the night.<br><b>Every summon always brings someone new.</b> No duplicates, ever.</p>
+        <div class="summon-odds" id="summon-odds"></div>
+        <button class="btn btn-gold btn-big" id="btn-summon">✦ Summon a Companion — <span id="summon-cost"></span> ✿</button>
+        <p class="hint" id="summon-hint"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ═══════════ OVERLAYS ═══════════ -->
+
+<!-- daily check-in -->
+<div id="overlay-daily" class="overlay hidden" role="dialog">
+  <div class="modal modal-daily">
+    <div class="daily-rays"></div>
+    <h3 id="daily-title">Welcome back ✦</h3>
+    <p id="daily-line" class="daily-line"></p>
+    <div class="daily-reward" id="daily-reward"></div>
+    <button class="btn btn-gold" id="btn-daily-claim">Claim ✿</button>
+  </div>
+</div>
+
+<!-- reward / unlock reveal -->
+<div id="overlay-reward" class="overlay hidden" role="dialog">
+  <div class="reveal">
+    <div class="reveal-rays" id="reveal-rays"></div>
+    <video id="reveal-video" class="reveal-video hidden" muted playsinline>
+      <source src="assets/video/summon-reveal.mp4" type="video/mp4">
+    </video>
+    <div class="reveal-card" id="reveal-card">
+      <img id="reveal-img" alt="">
+      <div class="reveal-fallback hidden" id="reveal-fallback">✦</div>
+      <div class="reveal-text">
+        <div class="reveal-kicker" id="reveal-kicker">NEW BOND</div>
+        <h3 id="reveal-title">—</h3>
+        <p id="reveal-body">—</p>
+      </div>
+    </div>
+    <button class="btn btn-gold" id="btn-reveal-close">Continue ✦</button>
+  </div>
+</div>
+
+<!-- scene (milestones, dates, moments) -->
+<div id="overlay-scene" class="overlay hidden" role="dialog">
+  <div class="modal modal-scene" id="scene-modal">
+    <div class="scene-art" id="scene-art"></div>
+    <div class="scene-kicker" id="scene-kicker">MEMORY</div>
+    <h3 id="scene-title">—</h3>
+    <p id="scene-text" class="scene-text">—</p>
+    <div class="scene-choices hidden" id="scene-choices"></div>
+    <button class="btn btn-rose" id="btn-scene-next">Continue</button>
+  </div>
+</div>
+
+<!-- mini-game -->
+<div id="overlay-minigame" class="overlay hidden" role="dialog">
+  <div class="modal modal-game">
+    <div class="game-head">
+      <h3 id="mg-title">Mini-game</h3>
+      <button class="btn btn-ghost" id="btn-mg-quit">✕</button>
+    </div>
+    <div id="mg-stage"></div>
+  </div>
+</div>
+
+<div id="toasts" aria-live="polite"></div>
+<div id="fx-layer" aria-hidden="true"></div>
+
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
